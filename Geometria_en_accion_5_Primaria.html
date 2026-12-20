@@ -1,0 +1,371 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geometría en acción · 5.º</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c48;background:#f8f6ed;font:17px/1.35 'Trebuchet MS',Arial,sans-serif;--ink:#172c48;--blue:#2556cb;--green:#107459}
+main,header{width:min(1200px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:16px 0;border-bottom:2px solid #172c4820}header b{font-size:20px;letter-spacing:-.7px}button{font:inherit;font-weight:bold;color:inherit;background:white;padding:10px 15px;min-height:44px;border:2px solid var(--ink);border-radius:13px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px var(--ink);transition:transform .13s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}button:focus-visible{outline:4px solid #ea8d16}button.active,.primary{background:var(--blue);color:white}.end{margin-left:auto}h1,h2,p{margin:0}h1{font-size:clamp(34px,4vw,60px);letter-spacing:-2px;line-height:1.04}h2{font-size:clamp(22px,2.1vw,32px);line-height:1.14;letter-spacing:-.7px}small,.tag{font-weight:bold;font-size:14px;letter-spacing:1px;text-transform:uppercase}.intro{margin:32px 0 25px}.intro p{margin-top:9px;color:#42536a}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card,.panel{border:2px solid;border-radius:22px;box-shadow:0 5px var(--ink);background:white;overflow:hidden}.card{text-align:left;padding:0;display:flex;flex-direction:column;align-items:stretch}.art{position:relative;background:var(--t);border-bottom:2px solid;display:grid;place-items:center}.art svg{height:clamp(106px,16vh,156px);max-width:100%}.tag{position:absolute;left:12px;top:10px}.info{padding:15px;display:grid;gap:6px;flex:1}.info strong{font-size:clamp(19px,1.65vw,24px);letter-spacing:-.7px}.info span{font-size:15px;font-weight:400}.track{display:flex;gap:5px;margin-top:8px;align-self:end}.track i{height:8px;background:#e6eaf0;border-radius:10px;flex:1}.track i.y{background:#159371}.summary{background:#172c48;color:white;border-color:#172c48;padding:20px;justify-content:center;gap:12px}.summary strong{font-size:42px}.summary button{background:#ffd264;color:var(--ink)}footer{margin:24px 0;font-size:15px}nav{margin:17px 0}nav button{padding:7px 12px}.play{display:grid;grid-template-columns:1.9fr 1fr;gap:18px;align-items:start}.panel{padding:20px;display:grid;gap:15px}.board{padding:0;gap:0;background:#fff}.caption{padding:11px 16px;font-weight:bold;border-bottom:2px solid;background:var(--t)}#s{display:block;width:100%;touch-action:none;user-select:none;cursor:crosshair;background-image:radial-gradient(#dbe2ed 1px,transparent 1px);background-size:20px 20px}#tools{display:grid;gap:10px;padding:12px;background:#f2f6fa;border-top:1px solid #ccd7e4}#tools:empty{display:none}#tools .row{justify-content:center;gap:7px}#tools button{padding:7px 12px}#tools b{min-width:100px;text-align:center}.hint,.ok,.err{border-radius:12px;padding:12px;background:#fff1c8;color:#654009}.ok{background:#d7f6e8;color:#07563e}.err{background:#ffeadf;color:#913912}#msg:empty{display:none}.wide{width:100%;font-size:20px}.muted{color:#465873}#tip{font-size:16px}svg text{font-family:Arial;font-weight:bold;fill:#172c48;text-anchor:middle}svg [data-i]{cursor:grab}dialog{border:2px solid;border-radius:20px;color:inherit;max-width:min(440px,90%);padding:26px}dialog::backdrop{background:#12274599}dialog p{margin:16px 0}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.play{grid-template-columns:1.6fr 1fr}.panel:not(.board){padding:14px}body{font-size:16px}}
+@media(max-width:760px){.play{display:flex;flex-direction:column;gap:12px}.panel:not(.board){display:contents}.board{order:2;width:100%}.actions,#msg,#tip{order:3;width:100%}nav{gap:6px}nav button{padding:6px 10px}.intro{margin:18px 0}.cards{gap:12px}.info{padding:10px}.tag{font-size:11px;left:6px;top:4px}.art svg{height:90px;margin-top:12px}header b{font-size:16px}.summary{padding:12px}.summary strong{font-size:26px}header button{font-size:14px;padding:7px}main{padding-bottom:20px}.info strong{font-size:17px}.info span{font-size:14px}nav h2{width:100%}.row{gap:6px}}
+@media(min-width:761px) and (max-height:900px){header{padding:9px 0}nav{margin:10px 0}#s{max-height:max(290px,calc(100dvh - 322px))}body:has(#tools>.row:nth-child(3)) #s{max-height:max(260px,calc(100dvh - 378px))}.caption{padding:8px 14px}#tools{padding:9px}}
+.levels{gap:5px}.levels button{padding:5px 9px;min-width:40px}.track{gap:2px}.story{display:grid;gap:14px}.story p{font-size:19px}.story button{line-height:1.2}.story .ok{font-weight:bold}.story .primary{width:100%}#tools .row .row:nth-child(1) b{color:#204eb9}#tools .row .row:nth-child(2) b{color:#007361}#tools .row .row:nth-child(3) b{color:#9a5200}
+@media(max-width:760px){.story{width:100%}.levels{margin:0}.levels button{font-size:14px;min-width:35px;padding:4px}.play .story{order:1}.play.learn .board{order:0}}
+#ruler{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;max-height:53vh}.examstrip{background:#ffdf91;border:2px solid;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 19px;margin:0 0 21px;box-shadow:0 4px var(--ink)}.examstrip strong{font-size:21px}.examstrip span{font-size:16px}.examintro{max-width:820px;margin:10px auto 28px}.examintro #ruler{max-height:34vh}.steps{display:grid;grid-template-columns:repeat(20,1fr);gap:7px;margin:0 0 20px}.steps button{padding:4px;min-width:0}.answered{background:#c9e5ff}#currentStep{outline:3px solid #ec9410;outline-offset:2px}.options{display:grid;gap:12px}.answer{padding:13px;font-size:19px}.answer:disabled{cursor:default}.answer:disabled:not(.right,.wrong){color:#56637b;background:#eff2f5}.right{background:#bbf2d9;color:#095335}.wrong{background:#ffd9cb;color:#842515}
+@media(max-width:980px){.steps{grid-template-columns:repeat(10,1fr)}}@media(max-width:760px){.steps{gap:4px 3px}.steps button{font-size:14px;min-height:34px}.options{order:3;width:100%}.play .err,.play .ok{order:3}.panel.examintro{display:grid}.examintro{padding:11px!important}.examstrip .end{margin:0}.examstrip{padding:10px}}
+</style>
+<header><svg width="40" height="38" viewBox="0 0 40 38" stroke="#172c48" stroke-width="2.5"><path d="M2 32L18 3L34 32Z" fill="#ffbc47"/><circle cx="27" cy="24" r="11" fill="#74dfca"/></svg><b>MateLab · 5.º</b><button class="end" onclick="full()">⛶ Pantalla completa</button></header><main id="app"></main><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),ink='#172c48',blue='#2556cb',gold='#ffb333',red='#dc435f',mint='#6bdbc0',rad=Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),round=Math.round
+const names=['Ángulos','Triángulos','Cuadriláteros','Círculo y circunferencia','Rectas y circunferencia','Simetrías','Traslaciones'],sub=['Abre y mide con el transportador','Ajusta lados y ángulos','Mueve los cuatro vértices','Traza radios, cuerdas y arcos','Busca los puntos de corte','Dobla, refleja y encaja','Desplaza y crea cenefas'],colors=['#ffe39a','#c6e4ff','#fbcad7','#b8efdf','#dcd3ff','#ffdbb9','#d9eba9']
+const line=([x,y],[a,b],c=ink,w=3,d='')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`,
+dot=([x,y],r=6,c=ink,b='none',w=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`,
+poly=(p,c=gold,b=ink,w=3)=>`<polygon points="${p.join(' ')}" fill="${c}" stroke="${b}" stroke-width="${w}" stroke-linejoin="round"/>`,
+txt=([x,y],t,size=21)=>`<text x="${x}" y="${y}" font-size="${size}">${t}</text>`,
+handle=(p,i)=>`<g data-i="${i}">${dot(p,13,'white',blue,4)+dot(p,5,blue)+dot(p,25,'transparent')}</g>`,
+polar=([x,y],r,a)=>[x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)],many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),btn=(t,f,a=false)=>`<button class="${a?'active':''}" onclick="${f}">${t}</button>`,row=t=>'<div class="row">'+t+'</div>'
+function art(i){
+let p=[100,68],face=(x,y)=>dot([x-9,y],3.4)+dot([x+9,y],3.4)+`<path d="M${x-6} ${y+8} q6 8 12 0" fill="none" stroke="${ink}" stroke-width="3"/>`
+let a=[[25,41],[65,41],[65,25],[91,60],[65,95],[65,79],[25,79]]
+return '<svg viewBox="0 0 200 130">'+[
+'<path d="M40 107L90 15A105 105 0 0 1 145 107Z" fill="#ff9944" stroke="#172c48" stroke-width="3"/>'+line([40,107],[169,107],ink,5)+dot([90,15],9,'white',ink)+face(99,76),
+poly([[39,108],[109,15],[165,108]],'#509aff')+face(106,73)+dot([39,108],7,'white',ink)+dot([109,15],7,'white',ink)+dot([165,108],7,'white',ink),
+poly([[33,102],[65,26],[168,26],[136,102]],'#fa7194')+face(101,58)+line([65,26],[65,102],ink,2,'4 5'),
+dot(p,51,mint,ink)+line(p,[141,38])+dot(p,5)+face(88,84),
+dot(p,46,'#ac92ff',ink)+line([22,94],[177,36],ink,4)+face(106,86)+dot([56,81],7,'white',ink)+dot([142,49],7,'white',ink),
+poly(a,'#ff8159')+poly(a.map(([x,y])=>[200-x,y]),'#ff8159')+line([100,8],[100,118],ink,3,'5 6')+face(48,55)+face(152,55),
+many(3,j=>poly([[17+j*50,94],[44+j*50,38],[81+j*50,38],[54+j*50,94]],['white',mint,'#98d331'][j]))+line([51,22],[151,22],ink,2,'5 5')+line([151,22],[142,15])+line([151,22],[142,29])
+][i]+'</svg>'}
+let done={},key='mateLabGeo5-v1',persist=true
+try{done=JSON.parse(localStorage.getItem(key)||'{}');localStorage.setItem(key,JSON.stringify(done))}catch{persist=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(done))}catch{persist=false}}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Pantalla completa','Usa la opción de pantalla completa de tu navegador.')}}
+function notice(t,p,b=''){ $('modal').innerHTML='<h2>'+t+'</h2><p>'+p+'</p>'+row(btn('Cerrar',"$('modal').close()")+b);$('modal').showModal()}
+const totals=[10,10,10,10,10,16,16];function count(i){return Array.from({length:totals[i]},(_,j)=>done[i+'-'+j]?1:0).reduce((a,b)=>a+b)}
+function home(){
+let n=Object.keys(done).length
+$('app').innerHTML=`<div class="intro"><small>Matemáticas &nbsp; / &nbsp; Tema 4</small><h1>Geometría en acción</h1><p>Elige un taller. Cada fase tiene dos retos. Completa un taller para ganar su medalla.</p></div><div class="examstrip"><div><strong>Examen final</strong> · 20 preguntas visuales<br><span>Incluye tres mediciones con transportador</span></div><button class="primary end" onclick="introExam()">Ir al examen →</button></div><div class="cards">`+names.map((t,i)=>`<button class="card" style="--t:${colors[i]}" onclick="start(${i})"><div class="art"><span class="tag">0${i+1}</span>${art(i)}</div><div class="info"><strong>${t}</strong><span>${sub[i]}</span><div class="track">${many(totals[i],j=>'<i class="'+(done[i+'-'+j]?'y':'')+'"></i>')}</div><span>${count(i)==totals[i]?'🏅 Taller superado':count(i)+' de '+totals[i]+' retos'} &nbsp; →</span></div></button>`).join('')+`<div class="card summary"><small>Mi recorrido</small><strong>${n} / 82</strong><span>${names.filter((_,i)=>count(i)==totals[i]).length} de 7 medallas</span>${btn(n===82?'Volver a practicar':n?'Continuar →':'Empezar →','resumeGame()')}</div></div><footer class="row">${persist?'El progreso se guarda en este navegador.':'El progreso solo dura esta sesión.'}<button class="end" onclick="resetAsk()">Borrar progreso</button></footer>`;scrollTo(0,0)}
+function resetAsk(){notice('¿Empezar de cero?','Se borrarán las medallas y los retos superados en este navegador.',btn('Sí, borrar',"done={};save();$('modal').close();home()"))}
+function resumeGame(){start(names.findIndex((_,i)=>count(i)<totals[i])<0?0:names.findIndex((_,i)=>count(i)<totals[i]))}
+let replay,m,k,state,win,draw,move,check,hint,why,drag
+function start(i,j,skip=false){
+if(!skip&&j==null&&(i===1||i===3)){lesson(i,0);return}
+m=i;k=j??Math.max(0,Array.from({length:totals[i]},(_,z)=>z).findIndex(z=>!done[m+'-'+z]));replay=null;state={};drag=null;win=false;why='';move=null
+$('app').innerHTML=`<nav>${btn('‹ Talleres','home()')}<h2>${names[m]}</h2>${[1,3].includes(m)?btn('Ver explicación','lesson(m,0,true)'):''}<div class="row end levels">${many(totals[i],z=>btn((done[m+'-'+z]?'✓ ':'')+(z+1),'start(m,'+z+')',z===k))}</div></nav><div class="play"><section class="panel board" style="--t:${colors[m]}"><div class="caption" id="cap"></div><svg id="s" viewBox="0 0 720 420"></svg><div id="tools"></div></section><section class="panel"><small>Fase ${1+Math.floor(k/2)} · ${['Explora','Construye','Domina','Investiga','Resuelve','Combina','Diseña','Desafío final'][k>>1]} &nbsp; / &nbsp; Reto ${k+1}</small><h2 id="task"></h2><p class="muted" id="how"></p><div id="msg" aria-live="polite"></div><div id="tip"></div><div class="actions"><button class="primary wide" id="go" onclick="verify()">Comprobar</button><div class="row" style="margin-top:14px">${btn('↺ Reiniciar','start(m,k)')+btn('¿Una pista?','helpMe()')}</div></div></section></div>`
+;[angles,tri,quad,circle,lines,mirror,shift][m]();draw()
+let s=$('s'),pt=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return [p.x,p.y]}
+s.onpointerdown=e=>{if(win||drag||!move)return;let id=e.target.closest('[data-i]')?.dataset.i;drag={pid:e.pointerId,id,p:pt(e)};s.setPointerCapture(e.pointerId);move(drag.p,id,true)}
+s.onpointermove=e=>{if(drag?.pid===e.pointerId&&!win)move(pt(e),drag.id,false)}
+s.onlostpointercapture=s.onpointercancel=s.onpointerup=e=>{if(drag?.pid===e.pointerId)drag=null};scrollTo(0,0)}
+function task(t,h,p,w){$('task').textContent=t;$('how').textContent=h;hint=p;why=w}
+function show(a,b,c=''){$('s').innerHTML=a;$('cap').textContent=b;if($('tools').dataset.prev!==c){$('tools').innerHTML=c;$('tools').dataset.prev=c}if(!win){$('msg').innerHTML='';if(m===0)$('tip').innerHTML=''}}
+function change(f){if(!win){f();draw()}}
+function helpMe(){if(!win)$('tip').innerHTML='<div class="hint">'+(typeof hint==='function'?hint():hint)+'</div>'}
+function verify(){if(win){if(k+1<totals[m])start(m,k+1);else home();return}
+let error=check();if(error){$('msg').innerHTML='<div class="err">'+error+'</div>';return}
+win=true;done[m+'-'+k]=1;save();$('tip').innerHTML='';$('tools').inert=true
+$('msg').innerHTML='<div class="ok"><b>'+(count(m)===totals[m]?'🏅 ¡Taller superado!':k%2&&done[m+'-'+(k-1)]?'¡Fase superada!':'¡Lo has conseguido!')+'</b><br>'+why+'</div>'
+if(replay){$('tip').innerHTML=btn(m===5?'▷ Ver el pliegue':'▷ Ver el desplazamiento','replay()');replay()}
+$('go').textContent=k+1===totals[m]?'Volver a los talleres →':'Siguiente reto →'}
+function step(label,key,min,max,delta=1,unit=''){return row(btn('−','change(()=>state.'+key+'=Math.max('+min+',state.'+key+'-'+delta+'))')+'<b>'+label+' '+state[key]+unit+'</b>'+btn('+','change(()=>state.'+key+'=Math.min('+max+',state.'+key+'+'+delta+'))'))}
+function angles(){
+let goal=[45,90,125,35,150,72,18,108,165,83][k],o=[360,352],rev=k===3||k===5||k===6||k===8,pt=(r,a)=>polar(o,r,rev?180-a:a),type=goal<90?'agudo':goal===90?'recto':'obtuso',hidden=k>2
+state.a=20
+task('Abre un ángulo de '+goal+'°.'+(k>1?' Después, clasifícalo.':''),'Arrastra el punto azul por el transportador. Empieza en el 0 de la '+(rev?'izquierda.':'derecha.')+' Usa − y + para ajustar grado a grado.',()=> 'Ahora mide '+state.a+'°. '+(state.a<goal?'Ábrelo un poco más.':state.a>goal?'Ciérralo un poco.':'Ya tienes la medida.')+' Un ángulo recto mide 90°.',goal+'° es un ángulo '+type+'.')
+let base=many(181,i=>line(pt(276,i),pt(i%10===0?250:i%5===0?257:268,i),ink,i%5?1:2)+(i%10?'':txt(pt(224,i),i,19)))
+draw=()=>show(poly([o,...Array.from({length:state.a+1},(_,i)=>pt(145,i))],'#ffda82','none')+base+line(pt(290,0),pt(290,180),'#aab8cf')+line(o,pt(295,0),ink,6)+line(o,pt(296,state.a),blue,6)+dot(o,8)+handle(pt(296,state.a),0)+txt([360,400],hidden?'¿Cuántos grados?':state.a+'°',27),'Transportador · cada rayita vale 1°',row(btn('− 1°','change(()=>state.a=Math.max(0,state.a-1))')+btn('+ 1°','change(()=>state.a=Math.min(180,state.a+1))'))+(k>1?choices(['agudo','recto','obtuso'],'type'):''))
+move=([x,y])=>change(()=>state.a=round(Math.atan2(Math.max(0,o[1]-y),(x-o[0])*(rev?-1:1))/rad))
+check=()=>state.a!==goal?(state.a<goal?'Abre':'Cierra')+' el ángulo un poco más.':k>1&&state.type!==type?'Compara tu ángulo con uno de 90°. Elige el tipo correcto.':''}
+function choices(a,key){return row((m===1?'<strong>'+(key==='s'?'Lados':'Ángulos')+'</strong>':'')+a.map(t=>btn(t[0].toUpperCase()+t.slice(1),"change(()=>state."+key+"='"+t+"')",state[key]===t)).join(''))}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>a.map((v,i)=>(v+b[i])/2)
+const triLessons=[
+['1. Conoce los vértices','A, B y C son las esquinas. AB es el lado azul y AC es el verde. El ángulo A es la abertura amarilla entre los dos.','Pulsa − o + en AB. Solo B se mueve. Después cambia AC.',4,3,65],
+['2. Construye paso a paso','Prueba a formar un triángulo con AB de 3 cm, AC de 3 cm y un ángulo A de 90°.','Ajusta primero AB, luego AC y por último A. El lado BC se dibuja solo.',5,2,70],
+['3. Compara los tres lados','Tres iguales → equilátero. Dos iguales → isósceles. Tres distintos → escaleno.','Prueba los tres ejemplos. Fíjate también en la longitud de BC.',4,4,60],
+['4. Busca el ángulo mayor','Si mide menos de 90°, es acutángulo. Si mide 90°, es rectángulo. Si supera los 90°, es obtusángulo.','A veces el mayor está en B o en C. Prueba los ejemplos y compara los tres.',3,2,35],
+['5. Ponle dos nombres','Este ejemplo empieza con dos lados iguales y un ángulo recto. Por eso es isósceles y rectángulo.','Cambia solo el ángulo A a 110°. ¿Cuál de los dos nombres cambia?',4,4,90]]
+const diskLessons=[
+['Circunferencia','Es la línea que rodea la figura. Imagina el aro de una canasta.','Elige «Solo borde» cuando te pidan una circunferencia.'],
+['Círculo','Es el borde con todo su interior, como una moneda.','En los retos, pulsa «Con interior» para colorearlo.'],
+['Radio','Une el centro con un punto del borde. Todos los radios miden lo mismo.','Para dibujarlo, toca el centro y luego un punto del borde.'],
+['Diámetro','Une dos puntos del borde y pasa por el centro. Mide el doble del radio.','Si el diámetro mide 8 cm, abre el compás hasta 4 cm. Para trazarlo, toca dos puntos opuestos.'],
+['Cuerda','Es un segmento recto de un punto del borde a otro. El diámetro también es una cuerda.','Si te piden una cuerda que no pase por el centro, evita los puntos opuestos.'],
+['Arco','Es una parte curva del borde. Un cuarto de vuelta son 90°.','En la rueda hay 24 espacios iguales. Cuenta 6 saltos entre puntos para marcar un cuarto.']]
+function lesson(i,j,overlay=false){
+let triMode=i===1,all=triMode?triLessons:diskLessons,[title,body,note,b,c,a]=all[j],last=j===all.length-1
+let host=overlay?$('modal'):$('app')
+if(overlay){host.style.maxWidth='min(1100px,96%)';host.style.width='96%';if(!host.open)host.showModal();host.onclose=()=>{host.removeAttribute('style');host.innerHTML=''}}
+host.innerHTML='<nav>'+btn(overlay?'‹ Volver al reto':'‹ Talleres',overlay?"$(\'modal\').close()":"home()")+'<h2>'+names[i]+'</h2><div class="row end">'+btn('Anterior', 'learnPage('+Math.max(0,j-1)+')')+btn(overlay?'Cerrar guía':'Ir a los retos →',overlay?"$(\'modal\').close()":"start("+i+",undefined,true)")+'</div></nav><div class="play learn"><div class="panel board" style="--t:'+colors[i]+'"><div class="caption" id="readout"></div><svg viewBox="0 0 720 420" style="width:100%;max-height:43vh" id="demo"></svg><div class="story" style="padding:12px" id="demoBtns"></div></div><div class="panel story"><small>Aprende · '+(j+1)+' de '+all.length+'</small><h2>'+title+'</h2><p>'+body+'</p><div class="hint">'+note+'</div><div class="ok" id="live"></div><button class="primary" onclick="'+(last?(overlay?"$(\'modal\').close()":'start('+i+',undefined,true)'):'learnPage('+(j+1)+')')+'">'+(last?(overlay?'Volver al reto':'¡A practicar!'):'Siguiente ejemplo →')+'</button></div></div>'
+window.learnPage=n=>lesson(i,n,overlay)
+if(overlay)host.scrollTop=0;else scrollTo(0,0)
+if(!triMode){
+let o=[360,210],p=l=>polar(o,155,l*15),f=j===1?'#91e5cd':'white'
+$('demo').innerHTML=dot(o,155,f,blue,5)+(j>=2?many(24,l=>dot(p(l),6,blue))+dot(o,8)+txt([360,243],'Centro'):'')+['','',line(o,p(0),red,8),line(p(12),p(0),red,8)+dot(o,8),line(p(3),p(9),red,8),'<path d="M515 210 A155 155 0 0 0 360 55" stroke="'+red+'" stroke-width="12" fill="none"/>'][j]+(j>=2?[[o,p(0)],[p(12),p(0)],[p(3),p(9)],[p(0),p(6)]][j-2].map((q,l)=>dot(q,16,gold,ink)+txt([q[0],q[1]+6],l+1,18)).join(''):'')
+$('readout').textContent=j<2?'Compara el borde y el interior':'Observa los puntos 1 y 2'
+$('demoBtns').innerHTML=row(all.map(([t],l)=>btn(t,'learnPage('+l+')',l===j)).join(''))
+$('live').textContent=['Solo el borde.','Borde e interior.','Del centro al borde.','De borde a borde por el centro.','Un camino recto.','Un camino curvo.'][j];return}
+window.setDemo=(x,y,z)=>{
+b=clamp(x,2,5);c=clamp(y,2,5);a=clamp(z,25,135)
+let o=[260,345],B=polar(o,54*b,0),C=polar(o,54*c,a),d=dist(B,C)/54,D=Math.atan2(c*Math.sin(a*rad),b-c*Math.cos(a*rad))/rad,E=180-D-a,max=Math.max(a,D,E),same=Math.abs(d-b)<1e-6||Math.abs(d-c)<1e-6,t=b===c&&same?'equilátero':b===c||same?'isósceles':'escaleno',q=Math.abs(max-90)<1e-6?'rectángulo':max>90?'obtusángulo':'acutángulo'
+$('demo').innerHTML=poly([o,B,C],'#d9edff')+poly([o,...Array.from({length:a+1},(_,l)=>polar(o,40,l))],gold,'none')+line(o,B,blue,6)+line(o,C,'#008377',6)+[o,B,C].map((p,l)=>dot(p,7)+txt([p[0]+[-22,22,0][l],p[1]+[12,12,-16][l]],'ABC'[l],26)).join('')+txt(polar(mid(o,B),36,-90),b+' cm',24)+txt(polar(mid(o,C),42,a+90),c+' cm',24)+txt(polar(mid(B,C),46,90-D),Number(d.toFixed(2)).toLocaleString('es')+' cm',23)
+$('readout').textContent='A = '+a+'°   ·   B ≈ '+round(D)+'°   ·   C ≈ '+round(E)+'°'
+let examples=j===2?[[4,4,60,'Equilátero'],[4,4,90,'Isósceles'],[4,3,60,'Escaleno']]:j===3?[[4,3,60,'Acutángulo'],[4,3,90,'Rectángulo'],[3,2,35,'Obtusángulo']]:[]
+$('demoBtns').innerHTML=row(['AB','AC','A'].map((l,h)=>{let go=v=>'setDemo('+[b,c,a].map((w,n)=>n===h?w+v*(h===2?5:1):w).join(',')+')';return row(btn('−',go(-1))+'<b>'+l+' '+[b,c,a][h]+(h===2?'°':' cm')+'</b>'+btn('+',go(1)))}).join(''))+row(examples.map(([x,y,z,l])=>btn(l,'setDemo('+[x,y,z]+')')).join(''))
+$('live').textContent=j===1?(b!==3?'Primero lleva AB a 3 cm.':c!==3?'¡Bien! Ahora lleva AC a 3 cm.':a!==90?'Ya tienes los lados. Ajusta A a 90°.':'¡Conseguido! Tienes un isósceles rectángulo.'):j===0?'Al cambiar un lado, también cambia BC.':'Es '+t+' y '+q+'. El mayor mide aproximadamente '+round(max)+'°.'}
+setDemo(b,c,a)}
+
+function tri(){
+let o=[285,347],u=53,g=[[3,2,35],[4,3,60],[4,4,60],[5,5,110],[0,0,90],[0,0,0],[5,4,90],[3,3,40],[5,3,120],[4,4,60]][k]
+Object.assign(state,{b:5,c:k===5?5:3,a:75})
+let t=['','', 'Construye un equilátero de 4 cm de lado.','Construye un isósceles con dos lados de 5 cm que formen 110°.','Construye un triángulo rectángulo isósceles.','Construye un escaleno acutángulo.','Une lados de 5 y 4 cm formando 90°.','Une dos lados de 3 cm formando 40°.','Une lados de 5 y 3 cm formando 120°.','Construye un triángulo con tres lados de 4 cm y clasifícalo.'][k]
+task(t||'Construye un triángulo con lados de '+g[0]+' y '+g[1]+' cm que formen '+g[2]+'°.','Arrastra B para cambiar la base y C para cambiar el otro lado y la abertura. '+(k<2?'Clasifica la figura que has construido.':'Las medidas se ajustan de 5° en 5°.'),['El ángulo pedido está en A. El lado BC se ajusta solo.','Ajusta AB a 4 y AC a 3. También puedes intercambiarlos.','Los tres ángulos de un equilátero miden 60°.','Alarga AB y AC hasta 5. Abre más de un cuarto de vuelta.','Haz que AB y AC midan lo mismo y formen un ángulo de 90°.','Prueba con 4 y 5 cm y un ángulo de 70°. Comprueba los tres ángulos.','Busca un ángulo recto en A. ¿Hay lados iguales?','Compara los ángulos B y C.','El ángulo A ya supera los 90°.','Un equilátero tiene tres ángulos de 60°.'][k],'')
+let largest,sides,kind,ready,guide,quiz=k<2||k>=6
+draw=()=>{let {a,b,c}=state,B=polar(o,b*u,0),C=polar(o,c*u,a),d=dist(B,C)/u,D=Math.atan2(c*Math.sin(a*rad),b-c*Math.cos(a*rad))/rad,E=180-a-D,max=Math.max(a,D,E)
+largest=max===a?"A":max===D?"B":"C";sides=Math.abs(d-b)<.00001&&b===c?'equilátero':b===c||Math.min(Math.abs(d-b),Math.abs(d-c))<.00001?'isósceles':'escaleno'
+kind=Math.abs(max-90)<.00001?'rectángulo':max>90?'obtusángulo':'acutángulo'
+let label=(p,t)=>'<g style="paint-order:stroke;stroke:white;stroke-width:6">'+txt(p,t,20)+'</g>'
+let swapped=b===g[1]&&c===g[0],x=swapped?g[1]:g[0],y=swapped?g[0]:g[1]
+ready=b===x&&c===y&&a===g[2]
+guide=b!==x?'1 · Base AB. Pulsa '+(b>x?'−':'+')+' en AB hasta llegar a '+x+' cm.':c!==y?'2 · Lado AC. Pulsa '+(c>y?'−':'+')+' en AC hasta llegar a '+y+' cm.':a!==g[2]?'3 · Ángulo A. Pulsa '+(a>g[2]?'−':'+')+' en A hasta llegar a '+g[2]+'°.':'¡Figura lista! Elige un nombre según los lados y otro según los ángulos.'
+$('how').innerHTML=quiz?'<div class="hint">'+guide+'</div>': 'Ajusta AB, AC y el ángulo A con − y +. También puedes arrastrar B o C.'
+if(!ready){state.s=state.t=null}
+$('tip').innerHTML=''
+let arc=poly([o,...Array.from({length:a+1},(_,i)=>polar(o,36,i))],gold,'none')
+show(poly([o,B,C],'#c9e6ff')+arc+line(o,B,blue,5)+line(o,C,'#008377',5)+dot(o,7)+label([o[0]-20,380],'A')+label([B[0]+15,380],'B')+label([C[0],C[1]-23],'C')+label(polar(mid(o,B),31,-90),b+' cm')+label(polar(mid(o,C),32,a+90),c+' cm')+label(polar(mid(B,C),28,90-D),Number(d.toFixed(2)).toLocaleString('es')+' cm')+handle(B,1)+handle(C,2),'Ángulos · A = '+a+'°   ·   B ≈ '+round(D)+'°   ·   C ≈ '+round(E)+'°',row([['AB','b',2,5,1,' cm'],['AC','c',2,5,1,' cm'],['A','a',25,135,5,'°']].map(x=>step(...x)).join(''))+(quiz&&ready?choices(['equilátero','isósceles','escaleno'],'s')+choices(['rectángulo','acutángulo','obtusángulo'],'t'):''))
+why='Es '+sides+' y '+kind+'. Sus ángulos suman 180°.'}
+move=(p,i)=>change(()=>{if(i==1)state.b=clamp(round((p[0]-o[0])/u),2,5);if(i==2){state.c=clamp(round(dist(p,o)/u),2,5);state.a=clamp(round(Math.atan2(Math.max(0,o[1]-p[1]),p[0]-o[0])/rad/5)*5,25,135)}})
+if(quiz)hint=()=>!ready?guide:'Por los lados, tres iguales → equilátero, dos → isósceles, ninguno → escaleno. Mira el ángulo mayor, en '+largest+'. Menos de 90° → acutángulo, 90° → rectángulo, más de 90° → obtusángulo.'
+check=()=>{if((quiz||k<4)&&!ready)return quiz?guide:'Comprueba AB, AC y el ángulo A. '+hint
+if(quiz)return state.s!==sides?'Compara AB, AC y BC. ¿Son iguales los tres, solo dos o ninguno?':state.t!==kind?'El ángulo mayor está en '+largest+'. Compáralo con 90°.':''
+return k>=4&&(sides!==(k===4?'isósceles':'escaleno')||kind!==(k===4?'rectángulo':'acutángulo'))?'Ahora es '+sides+' y '+kind+'. Sigue ajustando.':''}}
+const grid=(nx,ny,u,x,y)=>many(nx+1,i=>line([x+i*u,y],[x+i*u,y+ny*u],'#b4cde4',1.5))+many(ny+1,i=>line([x,y+i*u],[x+nx*u,y+i*u],'#b4cde4',1.5))
+function quad(){
+let p=[[3,2],[9,2],[9,6],[3,6]],to=([x,y])=>[72+x*48,18+y*48],valid,pairs,right,equal,lens
+task(['Construye un rectángulo de 5 × 2 cm.','Construye un cuadrado de 4 cm de lado.','Forma un trapecio.','Forma un trapezoide.','Construye un rombo sin ángulos rectos.','Construye un romboide con lados contiguos desiguales y sin ángulos rectos.','Construye un rectángulo de 7 × 3 cm.','Construye un trapecio con dos ángulos rectos.','Construye un cuadrado de 5 cm de lado.','Construye un trapezoide con un único ángulo recto y cuatro lados distintos.'][k],'Arrastra los vértices azules por la cuadrícula. Cada paso horizontal o vertical mide 1 cm. Los lados paralelos se iluminan por parejas.',['Acorta la base un paso y la altura dos.','Reduce el ancho dos pasos. Mantén los cuatro ángulos rectos.','Deja solo un par de lados paralelos. Mueve un vértice un paso a la derecha.','Necesitas cero pares de lados paralelos. Mueve una esquina en diagonal.','Prueba con los puntos medios de los cuatro bordes de la cuadrícula.','Desplaza los dos vértices de arriba la misma distancia hacia la derecha.','Amplía la base un paso y acorta la altura un paso.','Desplaza una sola esquina superior en horizontal.','Cuenta cinco intervalos por lado.','Mueve la esquina superior derecha un paso hacia la izquierda y otro hacia abajo.'][k],['Tiene cuatro ángulos rectos y lados opuestos iguales.','Tiene cuatro lados iguales y cuatro ángulos rectos.','Solo un par de lados es paralelo.','No hay lados paralelos.','Sus cuatro lados son iguales.','Los lados opuestos son iguales y paralelos.','El perímetro mide 20 cm.','Un lado es perpendicular a las dos bases.','El perímetro mide 20 cm y el área, 25 cm².','Un ángulo recto no garantiza que haya lados paralelos.'][k])
+draw=()=>{let v=p.map(([x,y],i)=>[p[(i+1)%4][0]-x,p[(i+1)%4][1]-y]),cross=([x,y],[a,b])=>x*b-y*a,z=v.map((a,i)=>cross(a,v[(i+1)%4])),par=[0,1].map(i=>!cross(v[i],v[i+2]))
+valid=z.every(a=>a>0)||z.every(a=>a<0);pairs=par.filter(Boolean).length;right=v.filter(([x,y],i)=>x*v[(i+1)%4][0]+y*v[(i+1)%4][1]===0).length;lens=p.map((a,i)=>dist(a,p[(i+1)%4]));equal=new Set(lens).size===1
+let pts=p.map(to)
+show(grid(12,8,48,72,18)+poly(pts,valid?'#ffdee9bc':'#ffb09088')+many(4,i=>line(pts[i],pts[(i+1)%4],valid&&par[i%2]?[red,'#008779'][i%2]:ink,5))+pts.map(handle).join(''),valid?'Pares paralelos: '+pairs+'   ·   Ángulos rectos: '+right:'Separa las esquinas y forma una figura convexa.',row('Lados en cm, por orden &nbsp; <b>'+lens.map(n=>Number(n.toFixed(2)).toLocaleString('es')).join(' · ')+'</b>'))}
+move=([x,y],i)=>{if(i!=null)change(()=>{let q=[clamp(round((x-72)/48),0,12),clamp(round((y-18)/48),0,8)];if(!p.some(a=>dist(a,q)===0))p[i]=q})}
+check=()=>!valid?'Evita lados cruzados, esquinas hundidas o tres puntos alineados.':[right===4&&Math.min(...lens)===2&&Math.max(...lens)===5,right===4&&equal&&lens[0]===4,pairs===1,pairs===0,equal&&!right,pairs===2&&!equal&&!right,right===4&&Math.min(...lens)===3&&Math.max(...lens)===7,pairs===1&&right===2,right===4&&equal&&lens[0]===5,pairs===0&&right===1&&new Set(lens).size===4][k]?'':'Revisa las medidas y el número de pares paralelos. '+hint}
+
+function circle(){
+let o=[360,210],r=155,P=i=>polar(o,r,i*15),a=[],filled=false,comp=[0,1,6,7].includes(k),arc=k===5||k===9
+state.r=k===0?1:2
+let titles=['Dibuja una circunferencia de radio 3 cm.','Crea un círculo de 8 cm de diámetro.','Traza dos radios distintos.','Traza un diámetro.','Dibuja dos cuerdas de distinta longitud sin pasar por el centro.','Marca un arco de un cuarto de vuelta.','Dibuja una circunferencia de 10 cm de diámetro.','Crea un círculo de radio 3 cm.','Dibuja dos diámetros perpendiculares.','Traza un arco de media vuelta.']
+let tips=['Deja solo el borde y abre hasta 3 cm.','Divide 8 entre 2 para obtener el radio. Colorea el interior.','Toca centro, borde, centro y otro punto del borde.','Prueba con el punto más alto y el más bajo.','Une dos puntos vecinos. Después une dos que estén separados por cuatro saltos.','Desde arriba, cuenta seis saltos a la derecha.','El radio es la mitad de 10 cm. Deja solo el borde.','El radio ya te indica cuánto abrir. Rellena el interior.','Une arriba con abajo. Después une izquierda y derecha.','Elige dos puntos opuestos, separados por 12 saltos.']
+task(titles[k],comp?'Arrastra la punta azul o usa − y +. La abertura del compás indica el radio. Después elige cómo pintar la figura.':arc?'Toca dos puntos del borde. Se marcará el camino curvo entre ellos. Cada espacio es un salto.':'Toca un punto para empezar y otro para terminar. Si te equivocas, pulsa Deshacer.',tips[k],['La circunferencia es la línea del borde.','El diámetro es el doble del radio.','Los dos radios miden lo mismo.','El diámetro pasa por el centro.','Una cuerda une dos puntos del borde.','Seis de los 24 saltos forman un cuarto de vuelta.','El radio es de 5 cm.','El círculo incluye el interior.','Al cruzarse, forman cuatro ángulos rectos.','Media vuelta equivale a 180°.'][k])
+let point=i=>i===24?o:P(i),gap=(i,j)=>Math.min(Math.abs(i-j),24-Math.abs(i-j)),n=[2,4,8].includes(k)?4:2
+function prompt(){
+if(a.length===n)return arc?'Has marcado '+gap(...a)+' de los 24 saltos.':'Dibujo listo. Pulsa Comprobar.'
+let prefix=n===4?(a.length<2?'Primero · ':'Segundo · '):''
+if(k===2)return prefix+(!a.length||a.length===2?'Toca el centro o el borde.':a.at(-1)===24?'Ahora toca el borde.':'Ahora toca el centro.')
+return prefix+(a.length%2===0?'Toca un punto del borde.':arc?'Cuenta los saltos y toca el último punto.':k===4?'Toca otro punto del borde.':'Toca el punto opuesto del borde.')}
+draw=()=>{if(comp){r=state.r*35
+show(dot(o,r,filled?'#a1ebdc':'white',ink,4)+line(o,polar(o,r,0),blue,4)+many(6,i=>line([360+i*35,201],[360+i*35,219]))+dot(o,8)+handle(polar(o,r,0),0)+txt([360,250],'Centro',19),'Radio = '+state.r+' cm   ·   Diámetro = '+2*state.r+' cm',step('Radio','r',1,5,1,' cm')+row(btn('Solo borde','fillDisk(false)',!filled)+btn('Con interior','fillDisk(true)',filled)));return}
+let s=dot(o,r,'#effaf8',ink,4)+dot(o,7)+txt([360,244],'Centro',19)
+for(let i=1;i<a.length;i+=2){let b=a[i-1],c=a[i];s+=arc?'<path d="M'+P(b)+' A155 155 0 0 '+((c-b+24)%24>12?1:0)+' '+P(c)+'" fill="none" stroke="'+red+'" stroke-width="12"/>':line(point(b),point(c),i===1?blue:red,6)}
+show(s+many(k===2?25:24,i=>'<g data-i="'+i+'">'+dot(point(i),a.includes(i)?12:9,a.includes(i)?gold:'white',blue)+dot(point(i),19,'transparent')+'</g>'),prompt(),row(btn('↶ Deshacer','undoPoint()')+btn('Ver ejemplo','lesson(3,'+([0,1,2,3,4,5,0,1,3,5][k])+',true)')))}
+window.undoPoint=()=>change(()=>a.pop());window.fillDisk=f=>change(()=>filled=f)
+move=(p,i,down)=>{if(comp)change(()=>state.r=clamp(round(dist(o,p)/35),1,5));else if(down&&i!=null&&a.length<n&&!(a.length%2&&a.at(-1)===+i))change(()=>a.push(+i))}
+check=()=>{if(comp)return state.r!==({0:3,1:4,6:5,7:3})[k]?'Revisa el radio. '+tips[k]:filled!==!!(k%2)?(filled?'Para una circunferencia elige Solo borde.':'Para un círculo elige Con interior.'):''
+if(a.length<n)return prompt()
+let [b,c,d,e]=a
+return [,,[b,c].includes(24)&&[d,e].includes(24)&&new Set(a).size===3,gap(b,c)===12,gap(b,c)!==gap(d,e)&&Math.max(gap(b,c),gap(d,e))<12,gap(b,c)===6,,,gap(b,c)===12&&gap(d,e)===12&&gap(b,d)===6,gap(b,c)===12][k]?'':tips[k]}}
+function lines(){
+let goals=[[0],[2],[1],[2,0],[1,2],[1,1],[0,2],[2,1],[2,2],[0,1]][k],cs=k<3?[[360,210,115,'azul']]:[[205,160,80,'azul'],[515,245,80,'naranja']],words=['exterior','tangente','secante'],desc=goals.map((g,i)=>words[g]+' a la '+cs[i][3]).join(' y '),actual
+Object.assign(state,{y:k===0?210:365,a:0})
+task('Coloca la recta '+desc+'.','Arrastra el punto central para mover la recta y el del extremo para inclinarla. Al acercarte, se ajusta a la tangencia.', ['Aleja la recta hasta que no toque la circunferencia.','Haz que atraviese el interior.','Busca un único punto de contacto.','Prueba con una horizontal por encima del centro azul.','Prueba con una horizontal por debajo del centro azul.','Inclina la recta para que siga la dirección de los dos centros y deslízala hasta tocar ambos bordes.','Pasa un poco por debajo del centro naranja sin tocar la azul.','Roza la naranja por arriba y atraviesa la azul.','Busca una altura entre los dos centros.','Prueba a rozar la naranja por abajo.'][k],'Los puntos comunes indican la posición de la recta. Exterior, 0. Tangente, 1. Secante, 2.')
+function snap(){let t=state.a*rad,ys=cs.map(([x,y,r])=>y-(x-360)*Math.tan(t)),best=Infinity
+if(k>=3){let a=Math.atan2(85,310)/rad;if(Math.abs(a-state.a)<2){state.a=a;t=a*rad;ys=cs.map(([x,y])=>y-(x-360)*Math.tan(t))}}
+ys.forEach((v,i)=>[-1,1].forEach(s=>{let y=v+s*cs[i][2]/Math.cos(t);if(Math.abs(y-state.y)<Math.abs(best-state.y))best=y}));if(Math.abs(best-state.y)<8&&best>=20&&best<=400)state.y=best}
+draw=()=>{let t=state.a*rad,c=Math.cos(t),s=Math.sin(t),p=d=>[360+d*c,state.y+d*s],points=''
+actual=[];let shapes=cs.map(([x,y,r],i)=>{let d=(x-360)*c+(y-state.y)*s,h=Math.abs((y-state.y)*c-(x-360)*s),n=Math.abs(h-r)<.00001?1:h<r?2:0
+actual.push(n);if(n)points+=dot(p(d-Math.sqrt(Math.max(0,r*r-h*h))),9,gold,ink);if(n===2)points+=dot(p(d+Math.sqrt(r*r-h*h)),9,gold,ink)
+return dot([x,y],r,i?'#ffe6c4':'#d6edff',i?'#dd7015':blue,5)+dot([x,y],4)}).join('')
+let b=p(275);if(b[1]<17||b[1]>403)b=p(-275)
+show(shapes+line(p(-800),p(800),red,5)+points+handle(p(0),0)+handle(b,1),actual.map((n,i)=>cs[i][3].toUpperCase()+' · '+n+(n===1?' punto común':' puntos comunes')).join('   /   '),row(btn('↑ Subir','adjust(-10,0)')+btn('↓ Bajar','adjust(10,0)')+btn('↶ Girar','adjust(0,-5)')+btn('↷ Girar','adjust(0,5)')+btn('Horizontal','adjust(0,-state.a)')))}
+window.adjust=(dy,da)=>change(()=>{state.y=clamp(state.y+dy,20,400);state.a=clamp(state.a+da,-30,30);snap()})
+move=([x,y],i)=>{if(i==1)adjust(0,Math.atan((y-state.y)/(x-360||.1))/rad-state.a);else adjust(y-state.y,0)}
+check=()=>actual.every((n,i)=>n===goals[i])?'':'Ahora es '+actual.map((n,i)=>words[n]+' a la '+cs[i][3]).join(' y ')+'. Vuelve a moverla.'}
+
+function mirror(){if(k===1||k===4)axes();else pieces(true)}
+function shift(){pieces(false)}
+function axes(){
+let n=k===1?4:6,o=[360,210],selected=new Set(),p=Array.from({length:n},(_,i)=>polar(o,144,i*360/n+(n===4?45:0)))
+task('Marca todos los ejes de simetría del '+(n===4?'cuadrado.':'hexágono regular.'),'Toca los extremos de las líneas para activarlas o desactivarlas. Selecciona solo las que permiten doblar la figura en dos mitades coincidentes.','Busca tanto líneas que pasen por vértices opuestos como líneas que unan los puntos medios de lados opuestos.','Tiene '+n+' ejes de simetría. La mitad pasan por vértices y la otra mitad por puntos medios de lados.')
+draw=()=>show(poly(p,'#ffde98')+many(n*2,i=>{let a=i*90/n,b=selected.has(i),u=polar(o,183,a),v=polar(o,183,a+180)
+return '<g data-i="'+i+'">'+line(u,v,b?blue:'#74859c',b?5:2,b?'':'7 6')+[u,v].map(q=>dot(q,12,b?blue:'white',blue)+dot(q,21,'transparent')).join('')+'</g>'}),'Ejes seleccionados · '+selected.size)
+move=(p,i,d)=>{if(d&&i!=null)change(()=>selected.has(+i)?selected.delete(+i):selected.add(+i))}
+check=()=>[...selected].some(i=>i%2)?'Alguna línea azul deja las esquinas descolocadas al doblar.':selected.size!==n?'Aún quedan ejes por marcar.':''}
+function mosaic(ref){
+let j=(k-6)/2,vertical=j%2===0,dim=40,at=([x,y])=>[40+x*dim,10+y*dim],cells=new Set(),guide=false
+let [x,y,dx,dy,pattern]=[
+[1,2,8,2,['10','11','10']],
+[10,1,-7,4,['111','010','010']],
+[1,5,9,-4,['0010','0111','1100','1000']],
+[9,1,-7,5,['10101','11111','01110','00100']],
+[1,2,9,1,['00100','01110','11011','00100','10101','01110']]
+][j]
+if(ref){x=vertical?1:6;y=vertical?2:0}
+let source=pattern.flatMap((l,h)=>[...l].flatMap((t,w)=>t==='1'?[[x+w,y+h]]:[])),target=source.map(([u,v])=>ref?(vertical?[15-u,v]:[u,9-v]):[u+dx,v+dy]),id=([u,v])=>u+16*v,expected=target.map(id),fixed=source.map(id)
+let desc=ref?'Refleja el mosaico al otro lado del eje rojo.':'Copia el mosaico '+Math.abs(dx)+' casillas a la '+(dx>0?'derecha':'izquierda')+' y '+Math.abs(dy)+(dy>0?' hacia abajo.':' hacia arriba.')
+task(desc,'El gris es el modelo. Toca o arrastra para pintar. Vuelve a tocar una casilla azul para borrarla.',()=>{guide=true;draw();return ref?'Las dos casillas con punto quedan a la misma distancia del eje.':'El punto naranja indica el destino de la casilla con punto negro. Cuenta desde ahí.'},ref?'Cada casilla tiene su pareja a la misma distancia del eje.':'Todas las casillas han recorrido el mismo camino.')
+let box=(p,c)=>'<rect x="'+at(p)[0]+'" y="'+at(p)[1]+'" width="40" height="40" fill="'+c+'"/>',center=p=>at(p).map(v=>v+20)
+draw=()=>show(source.map(p=>box(p,'#9bacc3')).join('')+[...cells].map(z=>box([z%16,Math.floor(z/16)],blue)).join('')+grid(16,10,40,40,10)+(ref?line(vertical?[360,10]:[40,210],vertical?[360,410]:[680,210],red,5,'8 5'):'')+(guide?dot(center(source[0]),8)+dot(center(target[0]),9,gold,ink):''),'Modelo · '+source.length+' casillas   /   Tu copia · '+cells.size,row(btn('Borrar mi copia','change(()=>clearCopy())')))
+window.clearCopy=()=>cells.clear()
+move=([u,v],i,down)=>{let a=Math.floor((u-40)/40),b=Math.floor((v-10)/40),z=id([a,b])
+if(down)drag.erase=cells.has(z)
+if(a<0||b<0||a>=16||b>=10||fixed.includes(z)||ref&&(vertical?a<8:b<5))return
+change(()=>drag.erase?cells.delete(z):cells.add(z))}
+check=()=>{let extra=[...cells].filter(z=>!expected.includes(z)).length,missing=expected.filter(z=>!cells.has(z)).length
+return extra||missing?'Casillas que faltan: '+missing+'. Casillas fuera de sitio: '+extra+'.':''}
+replay=()=>{let svg=$('s');svg.querySelectorAll('.demo').forEach(e=>e.remove());svg.insertAdjacentHTML('beforeend','<g class="demo">'+source.map(p=>box(p,gold)).join('')+'</g>');let el=svg.lastElementChild;el.style.transformOrigin='360px 210px';let end=ref?(vertical?'scaleX(-1)':'scaleY(-1)'):'translate('+dx*40+'px,'+dy*40+'px)';if(el.animate)el.animate([{transform:'none'},{transform:end,offset:.8},{transform:end,opacity:0}],{duration:2000,fill:'forwards'});else el.remove()}}
+
+function pieces(ref){
+if(k>=6&&k%2===0)return mosaic(ref)
+const unit=32, pos=([x,y])=>[40+x*unit,18+y*unit],plus=([x,y],[a,b])=>[x+a,y+b],rot=([x,y])=>[-y,x],flip=([x,y])=>[-x,y],vert=![2,5,9,13,15].includes(k)
+let shapes=[
+[[-1,-1],[0,-1],[0,-2],[2,0],[0,2],[0,1],[-1,1]],
+[[-1,-1],[1,-1],[1,0],[0,0],[0,2],[-1,2]],
+[[-2,1],[-2,0],[0,-2],[2,0],[1,0],[1,1]],
+[[-1,-1],[1,-1],[1,1],[0,1],[0,0],[-1,0]],
+[[-2,-1],[0,-1],[0,-2],[2,0],[1,0],[1,2],[-1,2],[-1,0],[-2,0]],
+[[-2,-1],[1,-1],[1,0],[2,0],[2,1],[0,1],[0,2],[-2,2]]]
+let data=ref?[
+[[4,6,0]],[],[[8,3,1]],[[3,3,1],[6,9,2]],[],[[4,3,1],[10,3,2],[16,3,3]],[],
+[[3,6,4]],[],[[12,3,5]],[],[[4,3,4],[5,9,1]],[],[[5,3,2],[14,3,5]],[],[[3,3,4],[10,3,5],[17,3,1]]
+][k]:[
+[[4,6,0,6,0]],[[15,6,2,-7,0]],[[5,3,1,7,5]],[[14,9,0,-6,-5]],[[3,3,1,10,2],[6,8,2,10,2]],[[2,6,1,5,0],[2,6,1,10,0],[2,6,1,15,0]],[],
+[[4,8,4,0,-6]],[],[[16,3,5,-11,6]],[],[[3,3,0,9,3],[7,7,4,9,3]],[],[[13,4,1,-9,2],[17,8,5,-9,2]],[],[[3,3,4,0,6],[10,3,5,0,6],[17,3,2,0,6]]
+][k]
+let ps=data.map(([x,y,t,dx,dy],i)=>{
+let target=ref?(vert?[20-x,y]:[x,12-y]):[x+dx,y+dy],start=ref?(vert?[[12,3],[17,5]][i]:[[3,8],[8,9],[13,8]][i]):[[10,9],[15,3],[5,3]][i]
+if(!ref&&k>=7)start=({7:[[14,7]],9:[[8,3]],11:[[16,3],[11,9]],13:[[5,3],[11,9]],15:[[9,8],[15,8],[4,8]]})[k][i]
+if(!ref&&k===1)start=[4,3]
+if(!ref&&k===3)start=[4,8]
+let shape=shapes[t],orig=shape.map(p=>plus(p,[x,y])),goal=orig.map(([a,b])=>ref?(vert?[20-a,b]:[a,12-b]):[a+dx,b+dy])
+return {orig,goal,target,p:start,shape:ref&&k>=3?shape.map(rot):shape,color:[blue,'#a63a88','#007b71'][i]}})
+replay=()=>{
+let svg=$('s')
+svg.querySelectorAll('.demo').forEach(el=>el.remove())
+ps.forEach(z=>{
+svg.insertAdjacentHTML('beforeend','<g class="demo">'+poly(z.orig.map(pos),gold,ink,4)+'</g>')
+let el=svg.lastElementChild
+el.style.transformOrigin='360px 210px'
+let end=ref?(vert?'scaleX(-1)':'scaleY(-1)'):'translate('+((z.goal[0][0]-z.orig[0][0])*unit)+'px,'+((z.goal[0][1]-z.orig[0][1])*unit)+'px)'
+if(el.animate)el.animate([{transform:'none',opacity:.9},{transform:end,opacity:.9,offset:.77},{transform:end,opacity:0}],{duration:2100,easing:'ease-in-out',fill:'forwards'});else el.remove()
+})}
+let idx=0,ghost=false,cur=()=>ps[idx],points=z=>z.shape.map(p=>plus(p,z.p)),same=(a,b)=>a.every(p=>b.some(q=>dist(p,q)<.01)),solved=z=>same(points(z),z.goal),repeat=!ref&&k===5
+let [,,,dx,dy]=data[0],dir=ref?'':dx===0?Math.abs(dy)+' cuadros '+(dy>0?'hacia abajo':'hacia arriba'):Math.abs(dx)+' cuadros a la '+(dx>0?'derecha':'izquierda')+(dy?' y '+Math.abs(dy)+(dy>0?' hacia abajo':' hacia arriba'):'')
+task(ref?'Construye el reflejo '+(vert?'al otro lado del eje vertical.':'debajo del eje horizontal.'):repeat?'Completa la cenefa con tres copias. Avanza 5 cuadros a la derecha cada vez.':'Traslada '+(ps.length===1?'la figura ':ps.length===2?'las dos figuras ':'las tres figuras ')+dir+'.','Arrastra '+(ps.length>1?'cada pieza':'la pieza')+' de color o usa las flechas. '+(ref?'Voltea la pieza como en un espejo. Si hace falta, gírala.':'Conserva la orientación de la figura gris.'),()=>{ghost=true;draw();return ref?'La guía marca un vértice. Debe quedar a la misma distancia del eje que el original.':'Cuenta desde el vértice gris marcado hasta la guía. Cada punto debe avanzar lo mismo.'},ref?'Al doblar por el eje, cada vértice coincide con su reflejo.':'En una traslación se conservan el tamaño, la forma y la orientación.')
+function fit(z,[x,y]){let xs=z.shape.map(p=>p[0]),ys=z.shape.map(p=>p[1]);z.p=[clamp(x,-Math.min(...xs),20-Math.max(...xs)),clamp(y,-Math.min(...ys),12-Math.max(...ys))]}
+window.act=(a,b)=>change(()=>{let z=cur();if(a==='r')z.shape=z.shape.map(rot);if(a==='v')z.shape=z.shape.map(flip);if(a==='h')z.shape=z.shape.map(([x,y])=>[x,-y]);if(a==='s')idx=b;else fit(z,typeof a==='number'?plus(z.p,[a,b]):z.p)})
+draw=()=>{
+let s=grid(20,12,unit,40,18)
+if(ref)s+=line(pos(vert?[10,0]:[0,6]),pos(vert?[10,12]:[20,6]),red,4,'10 7')
+ps.forEach((z,i)=>{if(!repeat||i===0)s+=poly(z.orig.map(pos),'#c3cfdc',ink,3)+dot(pos(z.orig[0]),6,ink)})
+if(ghost){let z=cur();s+=line(pos(z.orig[0]),pos(z.goal[0]),'#a65700',3,'6 6')+dot(pos(z.goal[0]),9,gold,ink)}
+;[...ps.keys()].sort((a,b)=>(a===idx)-(b===idx)).forEach(i=>{let z=ps[i];s+='<g data-i="'+i+'">'+poly(points(z).map(pos),z.color+'b5',i===idx?ink:z.color,i===idx?5:3)+dot(pos(points(z)[0]),6,'white',ink,2)+'</g>'})
+show(s,'Gris · modelo     /     Color · '+(ps.length>1?'pieza '+(idx+1)+' seleccionada':'tu pieza'),(ps.length>1?row(many(ps.length,i=>btn('Pieza '+(i+1),"act('s',"+i+")",i===idx))):'')+row(btn('←','act(-1,0)')+btn('↑','act(0,-1)')+btn('↓','act(0,1)')+btn('→','act(1,0)')+btn('↷ 90°',"act('r')")+(ref?btn('↔ Voltear',"act('v')")+btn('↕ Voltear',"act('h')"):'')))}
+move=(p,i,d)=>{if(i==null)return;if(d){idx=+i;drag.from=cur().p;draw()}else change(()=>fit(cur(),plus(drag.from,p.map((v,j)=>round((v-drag.p[j])/unit)))))}
+check=()=>{if(repeat)return ps.every(z=>ps.some(q=>same(points(q),z.goal)))?'':'Comprueba que haya una copia cada 5 cuadros, todas a la misma altura y con la misma orientación.'
+let i=ps.findIndex(z=>!solved(z));if(i<0)return '';idx=i;draw();let z=cur()
+return (ps.length>1?'Pieza '+(i+1)+'. ':'')+(same(z.shape,z.goal.map(([x,y])=>[x-z.target[0],y-z.target[1]]))?'La orientación es correcta. Revisa la posición.':ref?'Revisa el giro y el volteo. Imagina que doblas la hoja por la línea roja.':'Recupera la orientación de la figura gris.')}}
+let exam=[],atQ=0,review=false
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+function shuffled(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function makeExam(){
+let list=[]
+function add(topic,title,pic,options,answer,info,tool=null){list.push({topic:names[topic],title,pic,options:shuffled(options),answer,info,tool,chosen:null})}
+let o=[360,210],P=a=>polar(o,147,a)
+let parts=['Radio','Diámetro','Cuerda que no pasa por el centro','Arco']
+let desc=['Une el centro con un punto del borde.','Une dos puntos del borde y pasa por el centro. Es la cuerda más larga.','Une dos puntos del borde sin pasar por el centro.','Es un tramo curvo de la circunferencia.']
+for(let j of [0,1,2,3]){
+let a=pick([15,55,115,155,205,250,310]),p=P(a),q=P(a+[0,180,110,110][j])
+let mark=j===3?'<path d="M'+p+' A147 147 0 0 0 '+q+'" stroke="'+red+'" stroke-width="12" fill="none"/>':line(j===0?o:p,j===0?p:q,red,9)
+add(3,'¿Qué elemento está marcado en rojo?',dot(o,147,'#e1f6f2',ink,5)+mark+dot(p,8,red)+(j?dot(q,8,red):'')+dot(o,8)+txt([360,400],'El punto negro es el centro.',19),parts,parts[j],desc[j])}
+let kinds=['Agudo','Recto','Obtuso','Llano']
+for(let j of [pick([0,2]),pick([1,3])]){
+let a=[pick([40,65]),90,pick([120,145]),180][j],b=j===3?0:15,v=[360,320]
+add(0,'¿Cómo es el ángulo amarillo?',poly([v,...Array.from({length:a+1},(_,i)=>polar(v,108,b+i))],'#ffd368','none')+line(v,polar(v,250,b),ink,6)+line(v,polar(v,250,b+a),ink,6)+dot(v,8),kinds,kinds[j],['Mide menos de 90°.','Sus lados son perpendiculares. Mide 90°.','Mide más de 90° y menos de 180°.','Sus lados forman una línea recta. Mide 180°.'][j])}
+for(let j=0;j<3;j++){
+let v=[[298,314],[412,286],[337,264]][j],base=[0,15,30][j],a=pick([[35,45,55],[70,80,65],[105,115,125]][j])
+let pic=line(v,polar(v,251,base),blue,6)+line(v,polar(v,251,base+a),red,6)+dot(v,9,ink)+txt([v[0],v[1]+42],'Vértice',18)
+add(0,'¿Cuánto mide este ángulo?',pic,[a,a+10,a-10,180-a].map(n=>n+'°'),a+'°','Desde el 0 de la derecha, el lado rojo llega a '+a+'°. Cada marca pequeña vale 1°.',{v,base,a,x:480,y:365,rot:0})}
+let types=['Exterior','Tangente','Secante']
+for(let j of shuffled([0,1,2]).slice(0,2)){
+let h=[166,122,55][j],a=pick([-25,15,30]),p=polar(o,h,a+90)
+add(4,'¿Cómo es la recta respecto a la circunferencia?',dot(o,122,'#e2eeff',blue,5)+line(polar(p,420,a),polar(p,420,a+180),red,6),types,types[j],['No tienen ningún punto común.','Tienen un único punto en común.','La recta corta la circunferencia en dos puntos.'][j])}
+let triOptions=['Equilátero','Isósceles con solo dos lados iguales','Escaleno'],s=pick([0,1,2]),height=[180*Math.sqrt(3),245,240][s]
+let pts=[[180,360],[540,360],[s===2?280:360,360-height]]
+add(1,'Según sus lados, ¿qué triángulo es?',poly(pts,'#c7e4ff')+txt([360,396],'6 cm')+txt([145,215],['6','5,07','4,33'][s]+' cm')+txt([561,215],['6','5,07','5,90'][s]+' cm'),triOptions,triOptions[s],['Los tres lados son iguales.','Solo dos lados tienen la misma longitud.','Las tres longitudes son diferentes.'][s])
+let t=pick([0,1,2]),a=[60,90,110][t],v=[300,330],w=polar(v,260,a)
+add(1,'Según sus ángulos, ¿qué triángulo es?',poly([v,[560,330],w],'#ffe098')+txt([287,368],a+'°')+txt([580,368],(180-a)/2+'°')+txt([w[0],w[1]-16],(180-a)/2+'°'),['Acutángulo','Rectángulo','Obtusángulo'],['Acutángulo','Rectángulo','Obtusángulo'][t],['Los tres ángulos miden menos de 90°.','Tiene un ángulo de 90°.','Tiene un ángulo mayor de 90°.'][t])
+let quadNames=['Trapezoide','Trapecio','Paralelogramo'],u=pick([0,1,2]),gridPic=grid(12,8,48,72,18),board=p=>gridPic+poly(p.map(([x,y])=>[72+x*48,18+y*48]),'#fc9ec2aa',ink,5)
+add(2,'Según sus lados paralelos, ¿qué figura es?',board([[[2,7],[10,7],[9,3],[4,1]],[[2,7],[10,7],[9,2],[4,2]],[[2,7],[9,7],[11,2],[4,2]]][u]),quadNames,quadNames[u],['No hay lados paralelos.','Solo un par de lados es paralelo.','Tiene dos pares de lados paralelos.'][u])
+let h=pick([0,1,2,3]),quadTypes=['Cuadrado','Rectángulo','Rombo','Romboide']
+add(2,'¿Cuál es el nombre más preciso de esta figura?',board([[[3,1],[9,1],[9,7],[3,7]],[[2,2],[10,2],[10,6],[2,6]],[[1,4],[6,1],[11,4],[6,7]],[[1,6],[8,6],[11,2],[4,2]]][h]),quadTypes,quadTypes[h],['Tiene cuatro lados iguales y cuatro ángulos rectos.','Tiene cuatro ángulos rectos y los lados contiguos son desiguales.','Los cuatro lados son iguales y los ángulos no son rectos.','Sus lados opuestos son paralelos, los contiguos son desiguales y no hay ángulos rectos.'][h])
+let n=pick([3,4,6])
+add(5,'¿Cuántos ejes de simetría tiene este polígono regular?',poly(Array.from({length:n},(_,i)=>polar(o,170,90+i*360/n)),mint),['2','3','4','6'],String(n),'Un polígono regular tiene tantos ejes de simetría como lados. Aquí hay '+n+'.')
+let shape=[[0,0],[3,0],[3,1],[1,1],[1,3],[0,3]],letters=['A','B','C']
+for(let horizontal of [false,true]){
+let variants=shuffled([0,1,2]),pic=''
+for(let i=0;i<3;i++){
+let x=120+240*i,y=193,axis=horizontal?line([x-101,y],[x+101,y],red,3,'7 6'):line([x,40],[x,337],red,3,'7 6')
+let left=shape.map(([a,b])=>horizontal?[x-37+a*25,y-110+b*25]:[x-100+a*24,y-36+b*24])
+let right=left.map(([a,b])=>horizontal?[variants[i]===2?2*x+1-a:a,variants[i]===1?b+145:2*y-b]:[variants[i]===1?a+128:2*x-a,variants[i]===2?2*y-b:b])
+pic+=axis+poly(left,'#c5d1e1')+poly(right,'#72b7ff')+txt([x,390],letters[i],30)}
+add(5,'¿En qué dibujo coinciden las piezas al doblar por la línea roja?',pic,letters,letters[variants.indexOf(0)],'Cada esquina queda a la misma distancia del eje, al otro lado y justo enfrente.')}
+for(let j=0;j<2;j++){
+let dx=pick([6,7,8])*(j?-1:1),dy=pick([3,4])*(j?1:-1),x=j?11:1,y=j?1:6,F=(a,b,c)=>poly(shape.map(([u,v])=>[72+(a+u)*36,30+(b+v)*36]),c)+dot([72+a*36,30+b*36],7)
+let label=(a,b)=>Math.abs(a)+(a>0?' derecha':' izquierda')+' y '+Math.abs(b)+(b>0?' abajo':' arriba')
+add(6,'¿Cuántos cuadros se ha desplazado la figura gris hasta la azul?',grid(16,10,36,72,30)+F(x,y,'#ced8e3')+F(x+dx,y+dy,'#75bcff'),[label(dx,dy),label(-dx,dy),label(dx,-dy),label(dx-1,dy)],label(dx,dy),'Cuenta los intervalos entre los dos puntos negros, primero en horizontal y luego en vertical.')}
+return shuffled(list)}
+function introExam(){
+$('app').innerHTML='<nav>'+btn('‹ Talleres','home()')+'</nav><div class="panel examintro"><small>Tema 4 · 5.º de Primaria</small><h1>Examen final</h1><h2>20 preguntas visuales · 10 puntos</h2><p>Observa cada dibujo y elige una respuesta. Cada acierto suma medio punto. Puedes volver atrás y cambiar tus respuestas antes de entregar.</p><div class="hint"><b>En tres preguntas usarás el transportador.</b> Arrástralo hasta el vértice, alinea su 0 con el lado azul y lee dónde queda el lado rojo. ¡Puedes practicar aquí!</div><div class="panel board"><svg id="ruler" viewBox="0 0 720 420"></svg><div id="tools"></div></div><button class="primary wide" onclick="beginExam()">Comenzar el examen →</button><p class="muted">Sin límite de tiempo. Verás la nota y las explicaciones al entregar. Si recargas la página, perderás este intento.</p></div>'
+let v=[337,291];ruler({v,base:20,a:60,x:480,y:365,rot:0},line(v,polar(v,250,20),blue,6)+line(v,polar(v,250,80),red,6)+dot(v,8),true)
+scrollTo(0,0)}
+function beginExam(){exam=makeExam();atQ=0;review=false;renderExam()}
+function ruler(tool,pic,demo=false){
+let s=$('ruler'),{v,base}=tool,dragging=null,origin=[0,0],pt=(r,i)=>polar(origin,r,i)
+let scale='<path d="M-231 0 A231 231 0 0 1 231 0V15H-231Z" fill="#bce8ff" fill-opacity=".29" stroke="#1b567b" stroke-width="2"/>'+many(181,i=>line(pt(228,i),pt(i%10===0?201:i%5===0?207:220,i),ink,i%5?1:2)+(i%10?'':'<g style="paint-order:stroke;stroke:white;stroke-width:5">'+txt(pt(180,i),i,i>99?16:18)+'</g>'))+line([-230,0],[230,0],ink,2)+dot(origin,13,'none',ink,2)+line([0,-19],[0,16],ink,2)+dot([-216,0],18,gold,ink)+txt([-216,7],'↻',22)+'<circle data-spin="1" cx="-216" cy="0" r="30" fill="transparent"/>'
+s.innerHTML=pic+'<g id="protractor" style="cursor:grab">'+scale+'</g>'
+let readOnly=review&&!demo
+function paint(){
+let {x,y,rot}=tool,centered=dist([x,y],v)===0,aligned=rot===base,ready=centered&&aligned
+$('protractor').setAttribute('transform','translate('+x+' '+y+') rotate('+(-rot)+')')
+if(readOnly)return
+$('alignment').textContent=!centered?'1 · Lleva la cruz al vértice.':!aligned?'2 · Gira hasta alinear el 0 con el lado azul.':demo?'¡Bien! El lado rojo pasa por 60°.':'3 · Lee los grados en el lado rojo.'
+document.querySelectorAll('.answer').forEach(b=>b.disabled=!ready)
+}
+if(readOnly){tool.x=v[0];tool.y=v[1];tool.rot=base;paint();return}
+$('tools').innerHTML=row(btn('↶ 5°','turnRuler(5)')+btn('↷ 5°','turnRuler(-5)')+btn('Recolocar','turnRuler(0)'))+'<b id="alignment" style="text-align:center"></b>'
+window.turnRuler=d=>{if(!d)Object.assign(tool,{x:480,y:365,rot:0});else tool.rot=clamp(tool.rot+d,-40,60);paint()}
+function xy(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return [p.x,p.y]}
+s.onpointerdown=e=>{if(dragging)return;let [x,y]=xy(e);dragging={id:e.pointerId,x:x-tool.x,y:y-tool.y,spin:e.target.hasAttribute('data-spin')};s.setPointerCapture(e.pointerId)}
+s.onpointermove=e=>{if(dragging?.id!==e.pointerId)return;let [x,y]=xy(e)
+if(dragging.spin)tool.rot=clamp(round(Math.atan2(y-tool.y,tool.x-x)/rad/5)*5,-40,60)
+else{let p=[clamp(x-dragging.x,190,530),clamp(y-dragging.y,185,394)];if(dist(p,v)<25)p=v;[tool.x,tool.y]=p}
+paint()}
+s.onpointerup=s.onpointercancel=s.onlostpointercapture=()=>dragging=null;paint()}
+function examLeave(){if(review)return results();notice('¿Salir del examen?','Si sales, se perderán las respuestas de este intento. Los talleres conservarán su progreso.',btn('Salir',"$('modal').close();home()"))}
+function chooseExam(i){let q=exam[atQ];q.chosen=q.options[i];document.querySelectorAll('.answer').forEach((el,j)=>{el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',j===i)});$('answered').textContent=exam.filter(e=>e.chosen!==null).length+' de 20 respondidas';$('currentStep').classList.add('answered')}
+function jumpExam(i){atQ=i;renderExam()}
+function renderExam(){
+let q=exam[atQ],n=exam.filter(e=>e.chosen!==null).length
+$('app').innerHTML=`<nav>${btn(review?'‹ Nota':'‹ Salir','examLeave()')}<h2>${review?'Corrección':'Examen final'}</h2><b class="end" id="answered">${review?q.topic:n+' de 20 respondidas'}</b>${review?'':btn('Entregar','submitExam()')}</nav>
+<div class="steps">${exam.map((e,i)=>'<button '+(i===atQ?'id="currentStep" ':'')+'class="'+(review?(e.chosen===e.answer?'right':'wrong'):e.chosen!==null?'answered':'')+'" onclick="jumpExam('+i+')">'+(i+1)+'</button>').join('')}</div>
+<div class="play"><section class="panel board" style="--t:#d7e9ff"><div class="caption">Pregunta ${atQ+1} de 20</div><svg id="ruler" viewBox="0 0 720 420">${q.pic}</svg><div id="tools"></div></section><section class="panel"><h2>${q.title}</h2>${q.tool&&!review?'<p class="muted">Arrastra la cruz al vértice. Gira con el punto amarillo o los botones hasta situar el 0 sobre el lado azul.</p>':''}<div class="options">${q.options.map((o,i)=>'<button class="answer '+(review?(o===q.answer?'right':o===q.chosen?'wrong':''):q.chosen===o?'active':'')+'" '+(review?'disabled':'onclick="chooseExam('+i+')"')+'>'+(review?(o===q.answer?'✓ ':o===q.chosen?'✗ ':''):'')+o+'</button>').join('')}</div>
+${review?'<div class="'+(q.chosen===q.answer?'ok':'err')+'"><b>'+(q.chosen===q.answer?'¡Correcto!':'Tu respuesta fue «'+q.chosen+'».')+'</b><br>'+q.info+'</div>':''}
+<div class="row actions">${atQ?btn('‹ Anterior','jumpExam(atQ-1)'):''}<button class="primary end" onclick="${atQ<19?'jumpExam(atQ+1)':review?'results()':'submitExam()'}">${atQ<19?'Siguiente ›':review?'Ver nota':'Entregar'}</button></div></section></div>`
+if(q.tool)ruler(q.tool,q.pic)
+scrollTo(0,0)}
+function submitExam(){
+let pending=exam.findIndex(q=>q.chosen===null)
+if(pending>=0)return notice('Quedan preguntas por responder','Revisa las casillas blancas antes de entregar.',btn('Ir a la '+(pending+1),"$('modal').close();jumpExam("+pending+")"))
+notice('¿Entregas el examen?','Has respondido las 20 preguntas. Después de entregar podrás revisar las soluciones.',btn('Sí, entregar',"$('modal').close();results()"))}
+function results(){
+review=true
+let n=exam.filter(q=>q.answer===q.chosen).length,first=exam.findIndex(q=>q.answer!==q.chosen)
+$('app').innerHTML='<nav>'+btn('‹ Talleres','home()')+'<h2>Examen final</h2></nav><section class="panel examintro"><small>Resultado del intento</small><h1>'+(n/2).toLocaleString('es')+' / 10</h1><h2>'+n+' aciertos de 20</h2><p>'+(n===20?'¡Enhorabuena! Has resuelto todas las preguntas.':'Revisa tus respuestas y vuelve a practicar los contenidos que necesites.')+'</p>'+names.map(name=>{let group=exam.filter(q=>q.topic===name),ok=group.filter(q=>q.answer===q.chosen).length;return '<div class="row"><b>'+name+'</b><strong class="end">'+ok+' / '+group.length+'</strong></div>'}).join('')+row(btn('Revisar las 20','jumpExam(0)',true)+(first>=0?btn('Ir al primer fallo','jumpExam('+first+')'):'')+btn('Nuevo examen','introExam()'))+'</section>';scrollTo(0,0)}
+
+home()
+</script></html>
+
